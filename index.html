@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neil Chaturvedi</title>
-<meta name="description" content="Neil Chaturvedi searches public astronomy surveys for unusual orbits, faint stars and flares. Read the findings, evidence and corrections.">
+<meta name="description" content="Neil Chaturvedi: new objects found in public astronomy survey data.">
 <style>
   body { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; font: 17px/1.6 Georgia, serif; color: #222; background: #fff; }
   h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
@@ -19,147 +19,86 @@
     .meta, footer { color: #999; }
     a { color: #7fb0e8; }
   }
-
-  html { scroll-padding-top: 1rem; }
-  nav { margin: 1.4rem 0; }
-  nav a { margin-right: 1rem; }
-  a { text-underline-offset: .15em; }
-  h3 { text-wrap: balance; }
-  p { overflow-wrap: anywhere; }
-  details { margin: 1em 0; }
-  summary { cursor: pointer; color: #1a4f8b; }
-  figure { margin: 1.2rem 0; }
-  svg { width: 100%; height: auto; display: block; }
-  figcaption { font-size: .9em; }
-  @media (prefers-color-scheme: dark) { summary { color: #7fb0e8; } }
-  @media (max-width: 520px) { body { margin: 1.5rem auto; padding: 0 1rem; } }
 </style>
 </head>
 <body>
 
 <h1>Neil Chaturvedi</h1>
-<p>I'm a Master in Management student at INSEAD. Before that I studied electronics and communication engineering at BITS Pilani. In my spare time I search public astronomy surveys for unusual orbits, faint stars and sudden flares.</p>
+<p>I'm a Master in Management student at INSEAD. Before that I studied electronics and communication engineering at BITS Pilani. In my spare time I search public astronomy survey data for objects nobody has catalogued yet. A few of those searches turned something up.</p>
 <p><a href="https://www.linkedin.com/in/neilchaturvedi">LinkedIn</a> · <a href="https://github.com/ncvedi">GitHub</a> · <a href="https://x.com/starshipneil">X (@starshipneil)</a></p>
 
-<nav aria-label="On this page"><a href="#finds">Finds</a> <a href="#apps">Apps</a> <a href="#how">Methods</a></nav>
-<main>
-<h2 id="finds">Finds</h2>
-
-<article id="nz546">
-<h3>Two archival images point to 2025 NZ546 as a Neptune Trojan</h3>
-<p class="meta">Rubin Observatory and DECam · 14 December 2026 · Candidate</p>
-<p>Rubin discovered this icy body, probably 130 to 180 km across, in 2025. Three weeks of observations left its orbit uncertain. I found two likely sightings in DECam images from 2019 and used them to predict where to look in July 2026. An unlinked Rubin detection was just 0.29 arcseconds away. The catalogue prediction missed by over an arcminute.</p>
-<p>The longer observing arc suggests that 2025 NZ546 travels around the Sun in step with Neptune, roughly 60° behind it. A separate fit using only the public Rubin data kept 92 of 100 simulated orbits on the trailing side for 100,000 years.</p>
-<p>All 101 orbits in the original simulation stayed there for a billion years. That result depends on the two 2019 positions, which await Minor Planet Center approval.</p>
-<p><a href="https://skydex.org/2025-nz546">Skydex write-up</a> · <a href="https://skydex.org/2025-nz546#followup-rubin-only-orbit-check">Orbit check</a></p>
-</article>
-
-<article id="nm236">
-<h3>2025 NM236 could become a temporary Trojan of Saturn</h3>
-<p class="meta">Pan-STARRS and Rubin · 14 December 2026 · Prediction</p>
-<p>Only one Saturn Trojan, 2019 UO14, had been reported in the literature I checked. I found a second candidate in 2025 NM236, a Centaur roughly 10 to 14 km across.</p>
-<p>I fitted an orbit to 35 observations spanning four observing seasons. In the simulations, the object swings back and forth behind Saturn, slowly crosses to the leading side and swings there before leaving the shared orbit in about 5,700 years. Saturn’s gravity drives the switch.</p>
-<details>
-<summary>See the orbit prediction and how I tested it</summary>
-<figure><svg role="img" aria-labelledby="plot-title plot-desc" viewBox="0 0 592 316" xmlns="http://www.w3.org/2000/svg">
-<title id="plot-title">2025 NM236 relative to Saturn over 6,000 years</title><desc id="plot-desc">The model starts on the trailing side, passes through 180 degrees after about 2,800 years, oscillates on the leading side and moves away after about 5,700 years.</desc>
-<g fill="currentColor" font-family="system-ui, sans-serif" font-size="17">
-<path d="M54 252.0H564" stroke="currentColor" stroke-opacity=".24"/><text x="45" y="258.0" text-anchor="end">0°</text>
-<path d="M54 216.0H564" stroke="currentColor" stroke-opacity=".24"/><text x="45" y="222.0" text-anchor="end">60°</text>
-<path d="M54 144.0H564" stroke="currentColor" stroke-opacity=".24"/><text x="45" y="150.0" text-anchor="end">180°</text>
-<path d="M54 72.0H564" stroke="currentColor" stroke-opacity=".24"/><text x="45" y="78.0" text-anchor="end">300°</text>
-<path d="M54 36.0H564" stroke="currentColor" stroke-opacity=".24"/><text x="45" y="42.0" text-anchor="end">360°</text>
-<text x="54.0" y="278" text-anchor="middle">0</text>
-<text x="139.0" y="278" text-anchor="middle">1,000</text>
-<text x="224.0" y="278" text-anchor="middle">2,000</text>
-<text x="309.0" y="278" text-anchor="middle">3,000</text>
-<text x="394.0" y="278" text-anchor="middle">4,000</text>
-<text x="479.00000000000006" y="278" text-anchor="middle">5,000</text>
-<text x="564.0" y="278" text-anchor="middle">6,000</text>
-<text x="54" y="21">Mean longitude relative to Saturn</text><text x="309" y="309" text-anchor="middle">Years from 2026</text><text x="495" y="65" text-anchor="middle">L5 · trailing</text><text x="122" y="209" text-anchor="middle">L4 · leading</text></g>
-<polyline points="54.0,71.0 54.9,72.6 55.7,74.7 56.5,76.1 57.4,77.9 58.2,79.9 59.1,82.1 60.0,84.2 60.8,86.8 61.6,88.8 62.5,91.8 63.4,94.2 64.2,97.1 65.0,99.7 65.9,102.8 66.8,105.2 67.6,107.9 68.5,109.8 69.3,112.2 70.2,113.8 71.0,115.7 71.8,116.9 72.7,118.3 73.5,119.0 74.4,120.2 75.2,120.1 76.1,120.3 77.0,119.9 77.8,119.7 78.7,118.7 79.5,118.3 80.3,117.1 81.2,116.2 82.0,114.7 82.9,113.4 83.8,111.3 84.6,109.7 85.5,107.8 86.3,106.4 87.2,104.7 88.0,103.7 88.8,102.0 89.7,100.7 90.6,99.2 91.4,98.1 92.2,95.8 93.1,95.0 94.0,93.6 94.8,92.3 95.7,90.8 96.5,89.6 97.3,87.2 98.2,84.8 99.1,81.8 99.9,78.9 100.8,75.6 101.6,72.7 102.5,70.0 103.3,67.9 104.2,65.4 105.0,65.3 105.8,65.7 106.7,66.4 107.6,67.8 108.4,69.9 109.2,71.8 110.1,74.6 111.0,77.2 111.8,80.1 112.7,83.1 113.5,86.2 114.3,89.2 115.2,91.8 116.1,94.2 116.9,96.8 117.8,98.4 118.6,100.0 119.5,101.4 120.3,102.5 121.2,103.5 122.0,104.5 122.9,104.1 123.7,103.7 124.6,103.3 125.4,102.4 126.2,101.5 127.1,100.7 128.0,99.1 128.8,97.4 129.7,95.7 130.5,93.5 131.4,91.2 132.2,89.0 133.1,87.0 133.9,84.9 134.8,83.3 135.6,82.0 136.4,80.7 137.3,79.3 138.2,78.3 139.0,77.2 139.9,75.1 140.7,73.7 141.6,72.3 142.4,70.8 143.2,69.6 144.1,68.5 144.9,67.0 145.8,65.7 146.7,64.5 147.5,63.6 148.4,63.6 149.2,63.8 150.1,64.5 150.9,65.8 151.8,67.2 152.6,68.6 153.4,70.3 154.3,72.1 155.2,73.4 156.0,74.6 156.9,75.9 157.7,76.9 158.6,78.2 159.4,79.3 160.2,79.5 161.1,79.7 161.9,80.0 162.8,80.0 163.7,80.3 164.5,80.3 165.4,79.6 166.2,78.7 167.1,78.1 167.9,77.0 168.8,76.2 169.6,75.3 170.4,74.2 171.3,72.9 172.2,71.8 173.0,70.5 173.9,69.5 174.7,68.5 175.6,68.0 176.4,67.2 177.2,67.0 178.1,67.0 178.9,67.3 179.8,67.6 180.7,68.6 181.5,69.2 182.4,70.5 183.2,71.6 184.1,73.1 184.9,74.5 185.8,76.2 186.6,77.5 187.5,79.3 188.3,80.5 189.2,82.1 190.0,83.4 190.9,84.9 191.7,85.8 192.6,87.0 193.4,87.6 194.2,88.6 195.1,89.1 196.0,89.8 196.8,89.9 197.7,90.2 198.5,89.9 199.4,90.1 200.2,89.7 201.1,89.7 201.9,89.0 202.8,88.6 203.6,87.5 204.5,86.9 205.3,86.1 206.2,85.7 207.0,84.6 207.9,84.1 208.7,83.1 209.6,82.4 210.4,81.7 211.2,81.3 212.1,80.5 213.0,80.6 213.8,80.3 214.7,80.3 215.5,80.2 216.4,80.6 217.2,80.3 218.1,81.2 218.9,81.7 219.8,82.5 220.6,83.2 221.5,84.3 222.3,85.1 223.2,86.7 224.0,87.9 224.9,89.5 225.7,90.9 226.6,92.7 227.4,94.3 228.2,96.1 229.1,97.5 230.0,99.2 230.8,100.8 231.7,102.7 232.5,104.4 233.4,105.8 234.2,106.9 235.1,108.2 235.9,109.3 236.8,110.5 237.6,111.7 238.5,112.3 239.3,112.8 240.2,113.5 241.0,113.8 241.9,114.1 242.7,114.6 243.6,114.4 244.4,114.2 245.2,114.1 246.1,113.8 247.0,113.4 247.8,113.4 248.7,112.7 249.5,112.0 250.4,111.4 251.2,110.9 252.1,110.1 252.9,110.0 253.8,109.4 254.6,109.0 255.5,108.4 256.3,108.1 257.1,107.4 258.0,107.9 258.9,108.2 259.7,108.5 260.6,108.8 261.4,109.3 262.2,109.3 263.1,110.8 264.0,112.0 264.8,113.3 265.6,114.6 266.5,116.2 267.4,117.3 268.2,119.4 269.1,120.8 269.9,122.7 270.8,124.3 271.6,126.4 272.5,128.0 273.3,130.0 274.1,131.3 275.0,133.0 275.9,134.5 276.7,136.3 277.6,137.5 278.4,139.2 279.2,140.0 280.1,141.4 281.0,142.2 281.8,143.2 282.6,143.8 283.5,144.7 284.4,144.8 285.2,145.6 286.1,145.6 286.9,145.9 287.8,145.8 288.6,145.9 289.5,145.3 290.3,145.5 291.1,145.0 292.0,145.0 292.9,144.6 293.7,144.4 294.6,143.6 295.4,143.4 296.2,142.9 297.1,142.9 298.0,142.6 298.8,142.7 299.6,142.2 300.5,142.3 301.4,142.1 302.2,142.5 303.1,142.7 303.9,143.5 304.8,143.6 305.6,144.5 306.5,145.0 307.3,146.0 308.1,147.0 309.0,148.4 309.9,149.3 310.7,150.9 311.6,152.2 312.4,153.9 313.2,155.4 314.1,157.2 315.0,158.6 315.8,160.6 316.7,162.1 317.5,163.9 318.4,165.6 319.2,167.4 320.1,169.0 320.9,171.0 321.8,172.0 322.6,173.3 323.5,174.5 324.3,175.8 325.2,177.2 326.0,178.3 326.9,178.4 327.7,178.7 328.6,179.0 329.4,179.4 330.2,179.8 331.1,180.0 332.0,179.5 332.8,178.9 333.7,178.5 334.5,178.0 335.4,177.8 336.2,177.4 337.1,176.9 337.9,176.2 338.8,175.6 339.6,175.0 340.5,174.5 341.3,174.3 342.2,174.1 343.0,173.7 343.9,173.6 344.7,173.4 345.6,173.5 346.4,173.7 347.2,174.2 348.1,174.4 349.0,175.1 349.8,175.6 350.7,176.5 351.5,177.4 352.4,178.8 353.2,179.7 354.1,181.1 354.9,182.2 355.8,183.8 356.6,185.2 357.5,187.1 358.3,188.6 359.2,190.3 360.0,191.7 360.9,193.7 361.7,195.1 362.6,196.9 363.4,198.1 364.2,199.7 365.1,200.9 366.0,202.7 366.8,203.3 367.7,204.3 368.5,204.9 369.4,205.7 370.2,206.3 371.1,207.3 371.9,206.9 372.8,207.1 373.6,206.8 374.5,206.8 375.3,206.5 376.2,206.7 377.0,205.7 377.9,205.3 378.7,204.4 379.6,203.8 380.4,202.8 381.2,202.5 382.1,201.5 383.0,201.0 383.8,200.2 384.7,199.6 385.5,198.7 386.4,198.5 387.2,198.0 388.1,197.9 388.9,197.7 389.8,197.8 390.6,197.7 391.5,198.2 392.3,198.5 393.2,199.1 394.0,199.8 394.9,200.7 395.7,201.5 396.6,202.9 397.4,203.9 398.2,205.3 399.1,206.7 400.0,208.1 400.8,209.4 401.7,211.1 402.5,212.5 403.4,214.1 404.2,215.3 405.1,216.5 405.9,217.6 406.8,218.7 407.6,219.3 408.5,220.0 409.3,220.1 410.2,220.1 411.0,219.9 411.9,219.6 412.7,219.0 413.6,218.3 414.4,217.2 415.2,216.1 416.1,214.8 417.0,213.8 417.8,212.8 418.7,211.7 419.5,210.9 420.4,210.1 421.2,209.2 422.1,208.7 422.9,208.2 423.8,207.6 424.6,207.8 425.5,208.0 426.3,208.1 427.2,208.6 428.0,209.2 428.9,209.6 429.7,210.8 430.6,212.0 431.4,213.1 432.2,214.5 433.1,215.9 434.0,217.3 434.8,218.9 435.7,220.4 436.5,221.5 437.4,222.6 438.2,223.7 439.1,224.1 439.9,223.8 440.8,223.3 441.6,222.1 442.5,220.8 443.3,219.5 444.2,218.0 445.0,217.1 445.9,216.0 446.7,214.7 447.6,213.5 448.4,212.5 449.2,210.4 450.1,209.2 451.0,207.8 451.8,206.2 452.7,204.7 453.5,203.5 454.4,201.6 455.2,199.7 456.1,197.5 456.9,195.3 457.8,193.0 458.6,191.0 459.5,189.3 460.3,187.9 461.2,186.3 462.0,185.6 462.9,184.6 463.7,184.0 464.6,183.7 465.4,183.7 466.3,183.3 467.1,184.4 468.0,185.3 468.8,186.5 469.7,187.9 470.5,189.8 471.4,191.4 472.2,194.0 473.1,196.3 473.9,199.0 474.8,201.9 475.6,205.2 476.5,208.0 477.3,210.9 478.2,213.4 479.0,216.2 479.9,218.0 480.7,220.1 481.6,221.1 482.4,221.8 483.3,222.1 484.1,221.8 485.0,219.2 485.8,217.1 486.7,214.4 487.5,211.5 488.4,208.3 489.2,205.6 490.1,202.7 490.9,200.4 491.8,198.1 492.6,196.9 493.5,195.1 494.3,194.0 495.2,192.6 496.0,191.9 496.9,189.5 497.7,188.3 498.6,186.7 499.4,185.4 500.3,183.8 501.1,182.9 502.0,181.0 502.8,179.5 503.7,177.6 504.5,176.0 505.4,174.0 506.2,172.7 507.1,171.2 507.9,170.3 508.8,169.1 509.6,168.7 510.5,167.7 511.3,167.6 512.2,167.2 513.0,167.4 513.9,167.4 514.7,168.7 515.5,169.4 516.4,171.0 517.2,172.3 518.1,174.1 519.0,175.8 519.8,178.2 520.7,180.2 521.5,183.1 522.4,185.6 523.2,188.5 524.0,191.2 524.9,194.0 525.8,196.6 526.6,199.6 527.5,201.6 528.3,204.0 529.2,206.1 530.0,208.3 530.9,210.5 531.7,212.0 532.5,213.7 533.4,215.5 534.2,216.8 535.1,218.3 536.0,219.9 536.8,220.8 537.7,222.6 538.5,224.3 539.4,223.7 540.2,223.0 541.0,222.3 541.9,220.5 542.8,220.0 543.6,219.4 544.5,217.8 545.3,216.3 546.2,214.8 547.0,211.1 547.9,206.3 548.7,201.6 549.5,196.5 550.4,191.3 551.2,186.2 552.1,181.8 553.0,177.3 553.8,172.7 554.7,165.0 555.5,158.1 556.4,151.2 557.2,144.4 558.0,137.1 558.9,130.2 559.8,122.8 560.6,115.9 561.5,108.7 562.3,101.9 563.2,94.4 564.0,89.8" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
-</svg>
-<figcaption>One simulated path, using all eight planets and Pluto. At 180° the object is on the opposite side of the Sun from Saturn in mean longitude.</figcaption></figure>
-<p>I left out one observing season at a time and used the other three to predict the missing positions. The largest miss was 0.66 arcseconds. All four fits still showed the same broad sequence.</p>
-<p>In the original test, 91 of 101 orbits followed the detailed sequence. I then asked a simpler question. Does the object complete a swing on the trailing side and another on the leading side? All 100 new orbits did. When I switched off Saturn’s gravity, none did. The exact start date depends on how the swings are counted.</p>
-</details>
-<p><a href="https://skydex.org/2025-nm236">Skydex write-up</a> · <a href="https://github.com/ncvedi/skydex/blob/9ff9c9b446e17ba8f67b29e39ae7ddcbc64e6a92/findings/followups/2025-nm236/season-holdouts-and-massless-saturn.md">Audit and code</a></p>
-</article>
-
-<article id="anfj">
-<h3>A blue flare at the centre of a distant galaxy</h3>
-<p class="meta">AT 2026anfj · Rubin Observatory · First seen 6 December 2026</p>
-<p>Rubin detected this flare 148 times over four nights in five filters. It appeared just 0.07 arcseconds from the centre of a faint galaxy. At the galaxy’s estimated distance, the flare would be about as bright as a supernova.</p>
-<p>I filed the discovery report on 13 December. The IAU Transient Name Server lists me as the discoverer. A star torn apart by a black hole, a young supernova and a flare from the galaxy’s active nucleus could all explain the observations. A spectrum would help distinguish them.</p>
-<p><a href="https://www.wis-tns.org/object/2026anfj">TNS entry</a> · <a href="https://skydex.org/at-2026anfj-rubin-nuclear-transient">Skydex write-up</a></p>
-</article>
-
-<article id="rf64">
-<h3>2026 RF64 may be a tiny Trojan of Mars</h3>
-<p class="meta">Pan-STARRS · 15 December 2026 · Candidate with a 33-day observing arc</p>
-<p>Most known asteroids trailing Mars are thought to be fragments of 5261 Eureka. At an estimated 20 to 45 metres across, 2026 RF64 stands out for its small size and its much more elongated, less tilted orbit. In September 2026 it passed about 17 million km from Earth.</p>
-<p>The original simulation put it in the trailing group in 100 of 101 orbits. A second test with a shorter time step found the same behaviour in 31 of 32 new orbits, and in none with Mars’s gravity switched off. The predicted brightness drops from magnitude 25.7 on 15 December 2026 to 26.1 ten days later, making recovery a job for a large telescope.</p>
-<p><a href="https://skydex.org/2026-rf64-mars-l5-trojan">Skydex write-up</a> · <a href="https://skydex.org/2026-rf64-mars-l5-trojan#followup-short-step-mars-control">Orbit check</a></p>
-</article>
-
-<article id="euclid">
-<h3>57 faint brown dwarf candidates in Euclid’s first data release</h3>
-<p class="meta">Euclid DR1 and WISE · 13 December 2026 · Candidates</p>
-<p>I searched the colours of 888 million sources in Euclid’s first wide survey for signs of T dwarfs, cool brown dwarfs with methane and water in their atmospheres. The search recovered two known brown dwarfs and left 57 candidates fainter than the T dwarfs classified so far from Euclid spectra.</p>
-<p>Five candidates also have unusually red infrared colours in WISE. None of 354 comparison positions passed that test. Of 14 faint spectra in the initial sample, nine showed T-dwarf features, four were ambiguous and one led me to exclude the source. Deeper spectra or measurements of motion would help confirm the candidates.</p>
-<p><a href="https://skydex.org/euclid-dr1-faint-t-dwarf-candidates">Skydex write-up</a></p>
-</article>
-
-<article id="minimoons">
-<h3>Two former minimoons will pass Earth again in 2028 and 2044</h3>
-<p class="meta">2006 RH120 and 2020 CD3 · 14 December 2026 · Prediction</p>
-<p>Both asteroids once orbited Earth. JPL’s trajectories predict much briefer encounters on their return. I calculate a window from 31 July to 15 September 2028 for 2006 RH120 and from 2 March to 21 April 2044 for 2020 CD3.</p>
-<p>During each flyby, the asteroid’s speed relative to the Earth–Moon system drops below the two-body escape speed while it is within three Hill radii. Both remain outside one Hill radius (roughly 1.5 million km) and neither completes a loop around Earth. That distinction matters when calling these events temporary captures.</p>
-<p><a href="https://skydex.org/2006-rh120-2020-cd3-minimoon-returns">Skydex write-up</a> · <a href="https://skydex.org/2006-rh120-2020-cd3-minimoon-returns#followup-capture-frame-check">Check the capture windows</a></p>
-</article>
-
-<article id="xn6">
-<h3>Did a close flyby turn 2025 XN6 into an Earth quasi-satellite?</h3>
-<p class="meta">JPL and Minor Planet Center · 15 December 2026 · Candidate with an eight-day observing arc</p>
-<p>On 13 December 2025, this 4 to 9 metre rock passed Earth at 1.1 times the Moon’s distance. Its new orbit takes almost exactly a year. From Earth it could appear to loop around us even though it orbits the Sun.</p>
-<p>In the original calculation, 339 of 501 orbits showed the characteristic back-and-forth motion. A fresh test gave 67 of 100, falling to zero without Earth’s and the Moon’s gravity. The best chance to extend the observing arc this month is near opposition on 15–21 December 2026.</p>
-<p>One survey used data from before discovery. A later census used a January 2026 list with an absolute magnitude limit of 27. At 29.2, this object was too faint to qualify.</p>
-<p><a href="https://skydex.org/2025-xn6-earth-quasi-satellite">Skydex write-up</a> · <a href="https://skydex.org/2025-xn6-earth-quasi-satellite#followup-earth-control-and-census-cut">Orbit check and census correction</a></p>
-</article>
-
-<article id="dwarf-novae">
-<h3>Six stars that keep flaring toward the Milky Way’s centre</h3>
-<p class="meta">Rubin and Zwicky Transient Facility · 14 December 2026 · Dwarf nova candidates</p>
-<p>Rubin caught six faint stars during outbursts between May and July 2026. I traced their earlier eruptions in ZTF alerts over four to eight observing seasons. The brightest, J184220.03−212638.4, flared in every season from 2019 through 2026.</p>
-<p>One explanation is a dwarf nova. A white dwarf draws gas from a companion star and the surrounding disc periodically flares. Spectra during outbursts could test this idea. A Gaia DR4 catalogue check is still pending.</p>
-<p><a href="https://skydex.org/rubin-ztf-bulge-recurrent-dwarf-novae">Skydex write-up</a></p>
-</article>
-
-<article id="j1845">
-<h3>A nearby L-dwarf candidate in a crowded field</h3>
-<p class="meta">Gaia DR4 J1845−1758 · 10 December 2026 · Catalogue match found</p>
-<p>Gaia’s latest parallax puts this object 23.8 ± 0.2 parsecs away, about 78 light years. An unrelated star sits just 0.69 arcseconds away. Images from 2MASS in 1998 and VISTA in 2014 show the motion Gaia predicts.</p>
-<p>Jonathan Gagné matched it to an existing MOCAdb entry, PS1 86432812831681544. Its colours suggest an L2–L4 dwarf. A near-infrared spectrum could confirm the classification.</p>
-<p>Gaia DR4 4098705333732705152 · 2MASS J18450790−1758244</p>
-<p><a href="https://skydex.org/gaia-dr4-l-dwarf-j1845-1758">Skydex write-up</a> · <a href="https://skydex.org/gaia-dr4-l-dwarf-j1845-1758#followup-public-mocadb-crossmatch">Catalogue match</a></p>
-</article>
-
-<article id="yy6">
-<h3>2012 YY6 and Mars — a correction</h3>
-<p class="meta">JPL and Minor Planet Center · 14 December 2026 · Classification unresolved</p>
-<p>I initially identified 2012 YY6 as a Mars quasi-satellite. My code averaged the orbital angle over ten years. Near each end of the interval, it filled missing values with zeros. That made the angle appear to reverse direction.</p>
-<p>Using only complete windows, 91 of the same 200 simulated orbits passed the two-sided turning test, down from 200. The best-fit orbit failed it. All 200 still cross the −60° boundary around 2190, but this alone cannot establish a quasi-satellite orbit.</p>
-<p><a href="https://skydex.org/2012-yy6-mars-quasi-satellite">Skydex write-up</a> · <a href="https://skydex.org/2012-yy6-mars-quasi-satellite#followup-turning-point-boundary-check">Correction and code</a></p>
-</article>
-
-<h2 id="apps">Apps</h2>
+<h2>Apps</h2>
 <h3><a href="https://illyria.app">Illyria</a>: Shakespeare for iPhone and iPad</h3>
 <p>Every play, sonnet and poem, with meanings for the hard words, a recording of every play that highlights each line as it is spoken, and tools to learn a part or write the essay. It is free to read and has no accounts, analytics or ads.</p>
 
-<h2 id="how">How I work</h2>
-<p>I choose the searches, review candidates and file the reports. I use AI agents to write and run analysis code on public survey data. For the orbital studies, I test how the results change when I vary the starting orbit or switch off a planet’s gravity.</p>
-<p>The Skydex reports link to code and data sources. My follow-ups describe additional tests and corrections. The full Neptune fit still depends on two positions awaiting release.</p>
-</main>
-<footer><p>Last updated 15 December 2026.</p></footer>
+<h2>Finds</h2>
+
+<h3>2025 NZ546: a Trojan that shares Neptune's orbit</h3>
+<p class="meta">Vera C. Rubin Observatory and archival DECam images · identified 14 December 2026 · candidate; the 2019 positions await Minor Planet Center approval</p>
+<p>Rubin discovered this distant icy body in 2025, but three weeks of observations left its orbit uncertain. I found it in two archival DECam images from 2019, which stretch its observed arc to seven years. The longer arc shows it is a Neptune Trojan: it circles the Sun in step with Neptune, about 60 degrees behind the planet at the point called L5. It is probably 130 to 180 km across.</p>
+<p>The new orbit predicted where it should be in July 2026. A Rubin detection that Rubin's own software had not linked to any known object sits 0.29 arcseconds from that spot, where the catalogued orbit was off by more than an arcminute. In simulations of 101 slightly different versions of its orbit, every one stays at L5 for a billion years.</p>
+<p><a href="https://skydex.org/2025-nz546">Skydex write-up</a></p>
+
+<h3>2012 YY6: a potentially hazardous asteroid that travels with Mars</h3>
+<p class="meta">JPL orbit from 69 Minor Planet Center observations, 2012 to 2016 · identified 14 December 2026 · candidate, based on orbit simulations</p>
+<p>2012 YY6 is a near-Earth asteroid roughly 150 to 350 m across, classed as potentially hazardous because its orbit passes close to Earth's. It is also a quasi-satellite of Mars. It goes round the Sun in step with Mars, so that seen from Mars it seems to loop around the planet, though it is not bound to it. It has been doing this since about 1500 and will stop in 2190.</p>
+<p>Only three Mars quasi-satellites have been named, so this would be the fourth. All 200 slightly different versions of its orbit agree, and so do reruns with wider uncertainties and finer time steps. The same code reproduces known companions of Earth and Venus, such as Kamo&#699;oalewa. It came out of a census of all 2,518 catalogued asteroids whose orbits are within 2% of the size of Venus's, Earth's or Mars's.</p>
+<p><a href="https://skydex.org/2012-yy6-mars-quasi-satellite">Skydex write-up</a></p>
+
+<h3>2026 RF64: a small asteroid that follows Mars as a Trojan</h3>
+<p class="meta">JPL and Minor Planet Center orbits from 21 observations, September to October 2026 · identified 15 December 2026 · candidate, based on orbit simulations; awaits recovery</p>
+<p>Trojans are asteroids that share a planet's orbit, staying about 60 degrees ahead of it or behind it, at points called L4 and L5. The Minor Planet Center lists 18 for Mars. Most of those trailing Mars at L5 are thought to be pieces of the largest, 5261 Eureka. 2026 RF64 is a rock about 20 to 45 m across that Pan-STARRS found in September 2026, when it passed 17 million km from Earth. Its orbit shows it is also an L5 Trojan of Mars, though it is not part of Eureka's family. Its orbit is far more stretched and less tilted than theirs, and unlike any of them it comes close to Earth.</p>
+<p>It is a Trojan now in 100 of 101 slightly different versions of its orbit. When Mars's gravity is switched off in the simulation, none of them are. JPL&rsquo;s own orbit predictions agree, and the same search of all 3,188 catalogued asteroids near Mars's orbit picks up all 18 known Mars Trojans. It has been a Trojan for roughly 9,000 years and should stay one for about 7,000 more. Over longer spans it switches between trailing Mars, leading it, and wide loops around both points. It was seen for only 33 days and is now faint (magnitude 25.7) and fading. Unless a large telescope recovers it in the next few weeks, it will not be bright enough to find again until 2058.</p>
+<p><a href="https://skydex.org/2026-rf64-mars-l5-trojan">Skydex write-up</a></p>
+
+<h3>2006 RH120 and 2020 CD3: two former minimoons that will be briefly captured again</h3>
+<p class="meta">JPL orbits and covariances; N-body runs checked against JPL Horizons · identified 14 December 2026 · prediction, based on orbit simulations</p>
+<p>Only a handful of asteroids are known to have been temporary moons of Earth. 2006 RH120 and 2020 CD3 are two of them, captured in 2006&ndash;07 and 2018&ndash;20. Running their orbits forward shows each will be gravitationally bound to the Earth&ndash;Moon system again, though only briefly and without completing a loop: 2006 RH120 from 31 July to 15 September 2028, and 2020 CD3 from 2 March to 21 April 2044. Both captures are about as deep as that of 2024 PT5, the &ldquo;mini-moon&rdquo; of late 2024.</p>
+<p>All 201 versions of each orbit, drawn from the measurement uncertainties and including the small push of sunlight, show the same capture, and JPL&rsquo;s own Horizons orbits agree. The same code reproduces the published captures of 2024 PT5, 2022 NX1, 2022 RD2 and 2026 QQ8. A search of 106 asteroids on Earth-like orbits also turned up six shallow captures in the past, from 1971 to 2021, that nobody had noted.</p>
+<p><a href="https://skydex.org/2006-rh120-2020-cd3-minimoon-returns">Skydex write-up</a></p>
+
+<h3>2025 XN6: a small asteroid that probably became Earth's newest quasi-satellite</h3>
+<p class="meta">JPL orbit from 21 Minor Planet Center observations, December 2025 · identified 15 December 2026 · candidate, based on orbit simulations; awaits recovery</p>
+<p>2025 XN6 is a rock about 4 to 9 m across that passed Earth at 1.1 times the Moon's distance on 13 December 2025. That flyby changed its orbit so that it now goes round the Sun in almost exactly a year. It should stay on Earth's side of the Sun for the next two to three centuries, drifting slowly from one side of Earth to the other and back. Seen from Earth it seems to loop around the planet, though it is not bound to it. Asteroids that do this are called quasi-satellites. About eight are known, including Kamo&#699;oalewa, the target of China's Tianwen-2 mission.</p>
+<p>In 339 of 501 slightly different versions of its orbit (68%) it behaves as a quasi-satellite. When Earth's gravity is switched off in the simulation, none do. JPL&rsquo;s own orbit predictions show the same turning points, in 2100 and 2182. It was found after the two 2026 surveys of Earth's companions were compiled, and no source I checked lists it. It was seen for only eight days, so this stays a candidate. It passed Earth again on 12 December 2026 and is faint (magnitude 22.5 to 23.7) but well placed until about 21 December, so a recovery then would settle it.</p>
+<p><a href="https://skydex.org/2025-xn6-earth-quasi-satellite">Skydex write-up</a></p>
+
+<h3>2025 NM236: a small body that Saturn is capturing as a Trojan</h3>
+<p class="meta">Minor Planet Center observations, 2022 to 2026 · identified 14 December 2026 · candidate, based on orbit simulations</p>
+<p>2025 NM236 is a Centaur, an icy body probably 10 to 14 km across on an orbit among the giant planets. I fitted an orbit to its 35 published observations and ran it forward. Saturn is capturing it now. In about 260 years it will start circling Saturn's L5 point, 60 degrees behind the planet. Over the next few thousand years it drifts to the L4 point ahead of Saturn, and about 5,700 years from now it is thrown out again.</p>
+<p>Only one Saturn Trojan, 2019 UO14, has been published, and it is also a temporary visitor. 91 of 101 slightly different versions of the orbit follow this same path, and so do 93 of 101 drawn from the Minor Planet Center's own orbit. The same code reproduces the known behaviour of 2019 UO14 and other objects that share Saturn's or Uranus's orbit. This is a prediction from simulations, so it stays a candidate.</p>
+<p><a href="https://skydex.org/2025-nm236">Skydex write-up</a></p>
+
+<h3>AT 2026anfj: a blue flare in the core of a distant galaxy</h3>
+<p class="meta">Vera C. Rubin Observatory alerts · first seen 6 December 2026 · reported to the IAU Transient Name Server on 13 December 2026, with me as discoverer</p>
+<p>A new point of light sitting right at the centre of a faint, compact galaxy (within 0.07 arcseconds), detected 148 times over four nights in five filters. It is blue and roughly 23rd magnitude. The galaxy's estimated redshift (about 0.6) would make the flare about as bright as a supernova.</p>
+<p>What it is remains open. It could be a star being torn apart by the galaxy's central black hole (a tidal disruption event), a young supernova, or a flare from an active nucleus. Nobody has taken a spectrum yet, and only a spectrum will settle it.</p>
+<p><a href="https://www.wis-tns.org/object/2026anfj">TNS entry</a> · <a href="https://skydex.org/at-2026anfj-rubin-nuclear-transient">Skydex write-up</a></p>
+
+<h3>Gaia DR4 J1845&minus;1758: a candidate L dwarf 24 parsecs away</h3>
+<p class="meta">ESA Gaia DR4 · found 10 December 2026 · unconfirmed candidate</p>
+<p>A faint, cool object about 78 light years (23.8 &plusmn; 0.2 pc) from the Sun that no catalogue or paper I checked lists. Gaia's fourth data release gives it a precise parallax for the first time. In the previous release it had none, so earlier searches for nearby stars could not find it. It sits near the crowded Galactic plane, 0.69 arcseconds from an unrelated background star.</p>
+<p>Old infrared images from 2MASS (1998) and VISTA (2014) show it moving across the sky exactly as Gaia predicts. Its infrared colours and brightness match an L dwarf (roughly L2 to L4), an object at or near the boundary between the smallest stars and brown dwarfs. That type is an estimate from colours only. A near-infrared spectrum is needed to confirm it.</p>
+<p>Gaia DR4 4098705333732705152 · 2MASS J18450790&minus;1758244 · <a href="https://skydex.org/gaia-dr4-l-dwarf-j1845-1758">Skydex write-up</a></p>
+
+<h3>Six stars that keep flaring up: new dwarf nova candidates toward the Milky Way's centre</h3>
+<p class="meta">Vera C. Rubin Observatory and ZTF alerts · found 14 December 2026 · candidates, no spectra yet; Gaia DR4 check still pending</p>
+<p>A dwarf nova is a white dwarf pulling gas off a close companion star. The gas piles up in a disc around the white dwarf, and every so often the disc flares, making the system briefly tens of times brighter. Rubin caught each of these six faint stars in Sagittarius, Ophiuchus and Serpens in outburst between May and July 2026, 2.2 to 4.1 magnitudes above its usual brightness.</p>
+<p>Older alerts from the Zwicky Transient Facility show each one erupting again and again at the same spot, in 4 to 8 separate seasons since 2019, and fading back in between. The brightest, J184220.03&minus;212638.4, has flared in every season. None of the six is in any variable star catalogue, transient list or paper I checked. The classification rests on the light curves alone, so a spectrum taken during an outburst is needed to confirm each one. Gaia's DR4 archive was offline when I checked, so that check is still to come.</p>
+<p><a href="https://skydex.org/rubin-ztf-bulge-recurrent-dwarf-novae">Skydex write-up</a></p>
+
+<h3>57 faint T-dwarf candidates in Euclid's first data release</h3>
+<p class="meta">ESA Euclid DR1 · found 13 December 2026 · unconfirmed candidates</p>
+<p>T dwarfs are cool brown dwarfs whose light is shaped by methane and water. I searched the colours of all 888 million sources in Euclid's first wide-survey catalogue, covering about 1,900 square degrees, and found 57 with T-dwarf colours that SIMBAD does not list. They are fainter than any T dwarf that Euclid's own spectra have classified so far.</p>
+<p>The same rules keep 39 of 64 known late T dwarfs in the survey area, and they picked out two known brown dwarfs on their own. Five of the new candidates are also very red in WISE infrared images, the methane signature of T dwarfs, which none of 354 random comparison positions show. Fourteen have a faint Euclid spectrum: nine show the water and methane bands of a T dwarf, four are unclear, and one did not and was dropped. These candidates come from colours, so deeper spectra or measured motions are needed to confirm each one.</p>
+<p><a href="https://skydex.org/euclid-dr1-faint-t-dwarf-candidates">Skydex write-up</a></p>
+
+<h2>How</h2>
+<p>This work was AI-assisted. I directed AI agents that wrote and ran the analysis code on public data from Gaia, Rubin, ZTF, Euclid, 2MASS, VISTA, WISE, the Dark Energy Survey, archival DECam images and the DESI Legacy Surveys. I chose the searches, reviewed the candidates and filed the reports. Each Skydex write-up includes a script that recomputes every number from the public archives, so anyone can check it.</p>
+
+<footer>
+<p>Last updated December 2026.</p>
+</footer>
+
 </body>
 </html>
