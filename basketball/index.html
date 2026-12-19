@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoops by the Numbers: the money, math and history of the NBA</title>
+<meta name="description" content="Charts, sports math and the exact money behind the NBA: salary cap history, contracts, franchise sales, shot value, probability and more.">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/chart.umd.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">An NBA field guide</p>
+  <h1>Hoops by the Numbers</h1>
+  <p class="lede">Not a box score. This is the money, the math and the history behind professional basketball, told in charts and plain arithmetic.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#money">The money</a>
+    <a href="#cap">Cap math</a>
+    <a href="#owners">Owners &amp; TV</a>
+    <a href="#shots">Shot math</a>
+    <a href="#history">How the game changed</a>
+    <a href="#probability">Probability</a>
+    <a href="#rings">Championships</a>
+    <a href="#records">Absurd numbers</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<section class="tiles" aria-label="Headline numbers">
+  <div class="tile"><span class="big">$76B</span><span class="small">NBA media deal, 11 years from 2025-26</span></div>
+  <div class="tile"><span class="big">$10B</span><span class="small">Valuation in the 2025 Lakers sale</span></div>
+  <div class="tile"><span class="big">$164.961M</span><span class="small">Salary cap for 2026-27</span></div>
+  <div class="tile"><span class="big">$62,587,158</span><span class="small">Stephen Curry's 2026-27 salary, the league's highest</span></div>
+</section>
+
+<main>
+
+<!-- ================= MONEY ================= -->
+<section id="money">
+  <p class="kicker">Part 1</p>
+  <h2>The money</h2>
+  <p>In 1984-85, the first season with a salary cap, a team could spend <strong>$3.6 million</strong> on its entire roster. In 2026-27 the cap is <strong>$164,961,000</strong>, about 46 times higher. One player, Stephen Curry, now earns more than 17 whole 1984 payrolls.</p>
+
+  <figure>
+    <figcaption><h3>The NBA salary cap, 1984-85 to 2026-27</h3><p>Millions of US dollars per team. Hover for each season.</p></figcaption>
+    <div class="chart tall"><canvas id="capChart" role="img" aria-label="Line chart of the NBA salary cap rising from 3.6 million in 1984-85 to 164.961 million in 2026-27"></canvas></div>
+    <p class="note">The vertical jump in 2016-17 ($70.0M to $94.1M, +34%) is the 2016 TV deal arriving in one go. The league had proposed "smoothing" it in over several years; the players' union said no, and that summer's free agency, including Kevin Durant joining a 73-win Warriors team, followed directly from the extra space.</p>
+  </figure>
+
+  <figure>
+    <figcaption><h3>The highest salaries, 2026-27</h3><p>Single-season salary in millions of US dollars.</p></figcaption>
+    <div class="chart xtall"><canvas id="salaryChart" role="img" aria-label="Bar chart of the highest NBA salaries for 2026-27, led by Stephen Curry at 62.6 million"></canvas></div>
+    <p class="note">Notice how many salaries land on the same few numbers: $58,456,566, $57,078,728, $50,105,628. That is not coincidence. Max contracts are a fixed percentage of the cap, so players signed in the same summer at the same tier get identical figures. See the cap math below.</p>
+  </figure>
+
+  <h3>What a max salary buys, broken down</h3>
+  <p>Using Curry's $62,587,158 for 2026-27:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Unit</th><th class="num">Pay</th><th>Assumption</th></tr></thead>
+    <tbody>
+      <tr><td>Per regular-season game</td><td class="num">$763,258</td><td>82 games</td></tr>
+      <tr><td>Per game he actually plays</td><td class="num">$894,102</td><td>70 games</td></tr>
+      <tr><td>Per minute on court</td><td class="num">$27,941</td><td>70 games × 32 minutes</td></tr>
+      <tr><td>Per day of the year</td><td class="num">$171,472</td><td>365 days</td></tr>
+      <tr><td>Per hour, every hour</td><td class="num">$7,145</td><td>8,760 hours</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">US median household income in 2024 was about $83,730 (Census Bureau). Curry earns that in about 3 minutes of playing time.</p>
+</section>
+
+<!-- ================= CAP MATH ================= -->
+<section id="cap">
+  <p class="kicker">Part 2</p>
+  <h2>Cap math: how the numbers are built</h2>
+  <p>The NBA's salary cap is "soft": teams can go over it using exceptions, but every dollar above certain lines gets more expensive and comes with roster restrictions. These are the 2026-27 lines, set by the league in July 2026.</p>
+
+  <figure>
+    <figcaption><h3>The 2026-27 payroll lines</h3><p>Millions of US dollars per team.</p></figcaption>
+    <div class="chart"><canvas id="linesChart" role="img" aria-label="Bar chart of 2026-27 payroll thresholds: minimum 148.465, cap 164.961, tax 200.428, first apron 209.015, second apron 221.686 million"></canvas></div>
+  </figure>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Line</th><th class="num">2026-27</th><th>What crossing it means</th></tr></thead>
+    <tbody>
+      <tr><td>Minimum team salary</td><td class="num">$148,465,000</td><td>Teams below it pay the shortfall to their own players.</td></tr>
+      <tr><td>Salary cap</td><td class="num">$164,961,000</td><td>Above it, you can only add players through exceptions or trades.</td></tr>
+      <tr><td>Luxury tax</td><td class="num">$200,428,000</td><td>Every dollar over costs $1.50 to $4.75+ in tax, rising with the overage and for repeat offenders.</td></tr>
+      <tr><td>First apron</td><td class="num">$209,015,000</td><td>Lose the full mid-level exception, can't take back more salary in trades.</td></tr>
+      <tr><td>Second apron</td><td class="num">$221,686,000</td><td>Can't aggregate salaries in trades, first-round picks seven years out get frozen, and more.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Why max contracts are such strange numbers</h3>
+  <p>A player's maximum salary is a share of the cap that depends on years of service. Multiply it out and you get the exact figures in the salary chart.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Years in the league</th><th class="num">Share of cap</th><th class="num">2026-27 max</th></tr></thead>
+    <tbody>
+      <tr><td>0 to 6</td><td class="num">25%</td><td class="num">$41,240,250</td></tr>
+      <tr><td>7 to 9</td><td class="num">30%</td><td class="num">$49,488,300</td></tr>
+      <tr><td>10 or more (or supermax qualifiers)</td><td class="num">35%</td><td class="num">$57,736,350</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Contracts then grow by up to 8% a year. Check it: 35% of the 2025-26 cap ($154,647,000) is $54,126,450; add an 8% raise and you get exactly <strong>$58,456,566</strong>, the salary shared by several stars in the chart above. A 30% max from the same summer, raised 8%, is exactly <strong>$50,105,628</strong>.</p>
+
+  <div class="calc" id="maxCalc">
+    <h3>Try it: max-contract calculator</h3>
+    <p>Pick a starting salary cap, a tier and a length. Raises are 8% of the first-year salary, added each year, as the CBA allows for a player re-signing with his own team.</p>
+    <div class="controls">
+      <label>Cap ($M) <input type="number" id="mcCap" value="164.961" step="0.001" min="50"></label>
+      <label>Tier
+        <select id="mcTier"><option value="0.25">25%</option><option value="0.30">30%</option><option value="0.35" selected>35%</option></select>
+      </label>
+      <label>Years
+        <select id="mcYears"><option>2</option><option>3</option><option>4</option><option selected>5</option></select>
+      </label>
+    </div>
+    <p class="result" id="mcOut" aria-live="polite"></p>
+  </div>
+
+  <h3>Where the money comes from: players get about half</h3>
+  <p>Under the 2023 collective bargaining agreement, players are guaranteed between 49% and 51% of "basketball related income" (tickets, TV, merchandise, sponsorships and more). If salaries come in below the band, the owners write a cheque to the players; if they run above, players have money withheld from their paychecks into escrow. The salary cap itself is set each year from projected income, which is why a new TV contract moves it so sharply.</p>
+</section>
+
+<!-- ================= OWNERS & TV ================= -->
+<section id="owners">
+  <p class="kicker">Part 3</p>
+  <h2>Owners &amp; TV: the business of a franchise</h2>
+
+  <figure>
+    <figcaption><h3>What buyers paid for control of a team</h3><p>Billions of US dollars, team valuation in the sale, in order of sale.</p></figcaption>
+    <div class="chart tall"><canvas id="salesChart" role="img" aria-label="Bar chart of NBA franchise sale prices from the Celtics at 0.36 billion in 2002 to the Lakers at 10 billion in 2025"></canvas></div>
+    <p class="note">The Celtics went from $360 million (2002) to $6.1 billion (2025). That is 16.9 times the money in 23 years, a compound annual return of about 13.1%. Over a similar period the S&amp;P 500 returned roughly 10% a year with dividends.</p>
+  </figure>
+
+  <figure>
+    <figcaption><h3>National TV money per season</h3><p>Billions of US dollars, average annual value of each national deal. 2002-16: ABC/ESPN and TNT. 2016-25: ESPN and TNT. 2025-36: Disney, NBC and Amazon.</p></figcaption>
+    <div class="chart"><canvas id="tvChart" role="img" aria-label="Bar chart of NBA national TV deal average annual value rising from 0.77 billion in 2002 to 6.9 billion from 2025"></canvas></div>
+    <p class="note">The current deal (2025-26 to 2035-36): Disney (ESPN/ABC) about $2.6B a year, NBC about $2.5B, Amazon Prime Video about $1.8B. Split 30 ways, that is roughly $230 million per team per season before a ticket is sold, more than the entire 2026-27 salary cap.</p>
+  </figure>
+
+  <h3>Quick business math</h3>
+  <ul class="facts">
+    <li><strong>TV money per regular-season game:</strong> $6.9B ÷ 1,230 games ≈ <strong>$5.6 million</strong> a game, before playoffs.</li>
+    <li><strong>Steve Ballmer's Clippers:</strong> bought for $2.0B in 2014, a record at the time and nearly four times the previous record, the $550 million paid for the Bucks earlier that year. His Intuit Dome, which opened in 2024, cost around $2 billion on its own.</li>
+    <li><strong>Lakers 2025:</strong> Mark Walter's group bought control at a $10B valuation, the most ever paid for a US sports team at the time.</li>
+    <li><strong>Forbes 2025 valuations:</strong> Warriors $11B, Lakers $10B, Knicks $9.75B at the top of the list.</li>
+  </ul>
+</section>
+
+<!-- ================= SHOT MATH ================= -->
+<section id="shots">
+  <p class="kicker">Part 4</p>
+  <h2>Shot math: why everyone shoots threes</h2>
+  <p>The core equation of modern basketball is one line: <span class="formula">points per shot = make % × points per make</span>. A 36% three-point shooter produces 0.36 × 3 = <strong>1.08 points</strong> per attempt. A 42% shooter from 18 feet produces 0.42 × 2 = <strong>0.84</strong>. The long two is worse even though it goes in more often.</p>
+
+  <figure>
+    <figcaption><h3>Points per shot by location</h3><p>Approximate recent league-wide rates. Dashed line: league average points per possession, about 1.14.</p></figcaption>
+    <div class="chart"><canvas id="zoneChart" role="img" aria-label="Bar chart of points per shot: at the rim 1.32, short midrange 0.88, long two 0.84, above-the-break three 1.07, corner three 1.16, two free throws 1.56"></canvas></div>
+    <p class="note">The corner three is the best jump shot in basketball because the line is closer there: 22 feet instead of 23 feet 9 inches.</p>
+  </figure>
+
+  <div class="calc" id="beCalc">
+    <h3>Try it: the break-even calculator</h3>
+    <p>Enter a three-point percentage to see the two-point percentage that would be worth exactly the same.</p>
+    <div class="controls">
+      <label>3P% <input type="range" id="beRange" min="20" max="50" step="0.5" value="36"></label>
+      <output id="beOut" aria-live="polite"></output>
+    </div>
+  </div>
+
+  <h3>Hack-a-Shaq, explained with arithmetic</h3>
+  <p>Shaquille O'Neal made 52.7% of his free throws for his career. Foul him and send him to the line for two shots, and the expected return is 2 × 0.527 = <strong>1.05 points</strong>. An average NBA possession in his era yielded about 1.05 to 1.08 points, and his Lakers were well above average. So fouling him on purpose cost nothing, and often saved points, while also killing the other team's rhythm. The NBA changed the rules in 2016 so that away-from-the-ball fouls in the last two minutes of each quarter give the team one free throw plus the ball.</p>
+
+  <h3>How often a free-throw trip ends 2 for 2</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Shooter</th><th class="num">FT%</th><th class="num">Makes both</th><th class="num">Splits</th><th class="num">Misses both</th><th class="num">Points per trip</th></tr></thead>
+    <tbody>
+      <tr><td>Stephen Curry (career, about)</td><td class="num">91%</td><td class="num">82.8%</td><td class="num">16.4%</td><td class="num">0.8%</td><td class="num">1.82</td></tr>
+      <tr><td>League average</td><td class="num">78%</td><td class="num">60.8%</td><td class="num">34.3%</td><td class="num">4.8%</td><td class="num">1.56</td></tr>
+      <tr><td>Shaquille O'Neal (career)</td><td class="num">52.7%</td><td class="num">27.8%</td><td class="num">49.9%</td><td class="num">22.4%</td><td class="num">1.05</td></tr>
+      <tr><td>Andre Drummond (career, about)</td><td class="num">47%</td><td class="num">22.1%</td><td class="num">49.8%</td><td class="num">28.1%</td><td class="num">0.94</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">This treats each shot as independent: P(both) = p², P(split) = 2p(1−p), P(neither) = (1−p)².</p>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section id="history">
+  <p class="kicker">Part 5</p>
+  <h2>How the game changed</h2>
+
+  <figure>
+    <figcaption><h3>Three-point attempts per team, per game</h3><p>League average, selected seasons from 1979-80 to 2024-25.</p></figcaption>
+    <div class="chart tall"><canvas id="threesChart" role="img" aria-label="Line chart of three-point attempts per game rising from 2.8 in 1979-80 to 37.6 in 2024-25"></canvas></div>
+    <p class="note">The bump from 1994-95 to 1996-97 is the league moving the line in to a uniform 22 feet to boost scoring, then moving it back. The steep climb from 2014 onward follows the Houston Rockets and the Golden State Warriors proving the math above on the court.</p>
+  </figure>
+
+  <figure>
+    <figcaption><h3>Points per team, per game</h3><p>League average each season, selected years.</p></figcaption>
+    <div class="chart"><canvas id="ppgChart" role="img" aria-label="Line chart of points per game: 118.8 in 1961-62, low of 91.6 in 1998-99, back to about 114 in the 2020s"></canvas></div>
+    <p class="note">Scoring in the early 1960s was high because teams played far faster, about 125 possessions a game, against about 99 today. Today's teams score more per possession than any teams in history: the league's offensive rating set a record of 115.3 points per 100 possessions in 2023-24. The 1998-99 low (91.6) came in a lockout-shortened, rusty season at the bottom of the slow, physical era.</p>
+  </figure>
+</section>
+
+<!-- ================= PROBABILITY ================= -->
+<section id="probability">
+  <p class="kicker">Part 6</p>
+  <h2>Probability</h2>
+
+  <h3>Points scored predict wins: the Pythagorean formula</h3>
+  <p>Baseball's Bill James noticed that a team's record can be predicted from runs scored and allowed. Daryl Morey adapted it for basketball with a much steeper exponent, close to 14:</p>
+  <p class="formula center">win % ≈ PF<sup>14</sup> ÷ (PF<sup>14</sup> + PA<sup>14</sup>)</p>
+  <p>Because the exponent is so large, small scoring margins matter a lot. A team that outscores opponents by 5 points a game, 115 to 110, projects to about 65% wins, or 53 wins.</p>
+
+  <div class="calc" id="pyCalc">
+    <h3>Try it: expected wins</h3>
+    <div class="controls">
+      <label>Points scored per game <input type="number" id="pyPF" value="115" step="0.1"></label>
+      <label>Points allowed per game <input type="number" id="pyPA" value="110" step="0.1"></label>
+    </div>
+    <p class="result" id="pyOut" aria-live="polite"></p>
+  </div>
+
+  <h3>Best of seven: why the better team usually wins</h3>
+  <p>A seven-game series amplifies a small edge. If a team wins 55% of individual games against an opponent, it wins the series about 61% of the time. At 65% per game, the series figure rises to about 80%.</p>
+
+  <figure>
+    <figcaption><h3>Chance of winning a best-of-seven series</h3><p>By chance of winning any single game, assuming each game is independent.</p></figcaption>
+    <div class="chart"><canvas id="seriesChart" role="img" aria-label="Line chart showing series win probability as an S-curve above the single-game probability"></canvas></div>
+  </figure>
+
+  <div class="calc" id="sCalc">
+    <h3>Try it: series odds</h3>
+    <div class="controls">
+      <label>Single-game win % <input type="range" id="sRange" min="30" max="80" step="1" value="60"></label>
+      <output id="sOut" aria-live="polite"></output>
+    </div>
+  </div>
+
+  <h3>The draft lottery</h3>
+  <p>Since 2019, the three worst teams each have the same 14% chance at the first pick, to stop teams racing to the very bottom. The worst team can fall as low as fifth.</p>
+  <figure>
+    <figcaption><h3>Odds of landing the No. 1 pick, by lottery seed</h3><p>Percent. Seed 1 is the worst record.</p></figcaption>
+    <div class="chart"><canvas id="lotteryChart" role="img" aria-label="Bar chart of lottery odds for the first pick: 14 percent for seeds 1 to 3 declining to 0.5 percent for seed 14"></canvas></div>
+  </figure>
+
+  <h3>Small probability puzzles</h3>
+  <ul class="facts">
+    <li><strong>Shared birthdays:</strong> On a 15-player roster, the chance that two players share a birthday is <strong>25.3%</strong>. Across the league's 30 rosters, you would expect about 7 or 8 teams to have a pair.</li>
+    <li><strong>Seven-footers:</strong> Fewer than one in a hundred thousand adult men stands 7 feet tall. In <em>The Sports Gene</em>, David Epstein estimated that about 17% of American men aged 20 to 40 who are 7 feet or taller play in the NBA.</li>
+    <li><strong>Perfect night at the line:</strong> A 78% shooter has a 0.78<sup>10</sup> = <strong>8.3%</strong> chance of going 10 for 10. A 90% shooter: 34.9%.</li>
+    <li><strong>Coin-flip wins:</strong> If every NBA game were a coin toss, the expected spread in records would be about ±4.5 wins around 41. The real spread is about three times wider, which tells you most of a team's record is skill, not luck.</li>
+  </ul>
+</section>
+
+<!-- ================= RINGS ================= -->
+<section id="rings">
+  <p class="kicker">Part 7</p>
+  <h2>Championships</h2>
+  <p>The New York Knicks beat the San Antonio Spurs 4-1 in the 2026 Finals, winning Game 5 94-90 for their first title since 1973. Jalen Brunson led the way in the clincher.</p>
+
+  <figure>
+    <figcaption><h3>Titles by franchise, 1947 to 2026</h3><p>Includes titles won in a franchise's earlier cities.</p></figcaption>
+    <div class="chart xtall"><canvas id="ringsChart" role="img" aria-label="Bar chart of NBA championships by franchise: Celtics 18, Lakers 17, Warriors 7, Bulls 6, Spurs 5"></canvas></div>
+    <p class="note">Celtics and Lakers together: 35 of 80 titles, or 44%. Ten of the current 30 franchises have never won one: the Nets, Pacers, Suns, Jazz, Clippers, Magic, Grizzlies, Pelicans, Hornets and Timberwolves.</p>
+  </figure>
+
+  <h3>The last ten champions</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Season</th><th>Champion</th><th>Runner-up</th><th class="num">Series</th></tr></thead>
+    <tbody>
+      <tr><td>2025-26</td><td>New York Knicks</td><td>San Antonio Spurs</td><td class="num">4-1</td></tr>
+      <tr><td>2024-25</td><td>Oklahoma City Thunder</td><td>Indiana Pacers</td><td class="num">4-3</td></tr>
+      <tr><td>2023-24</td><td>Boston Celtics</td><td>Dallas Mavericks</td><td class="num">4-1</td></tr>
+      <tr><td>2022-23</td><td>Denver Nuggets</td><td>Miami Heat</td><td class="num">4-1</td></tr>
+      <tr><td>2021-22</td><td>Golden State Warriors</td><td>Boston Celtics</td><td class="num">4-2</td></tr>
+      <tr><td>2020-21</td><td>Milwaukee Bucks</td><td>Phoenix Suns</td><td class="num">4-2</td></tr>
+      <tr><td>2019-20</td><td>Los Angeles Lakers</td><td>Miami Heat</td><td class="num">4-2</td></tr>
+      <tr><td>2018-19</td><td>Toronto Raptors</td><td>Golden State Warriors</td><td class="num">4-2</td></tr>
+      <tr><td>2017-18</td><td>Golden State Warriors</td><td>Cleveland Cavaliers</td><td class="num">4-0</td></tr>
+      <tr><td>2016-17</td><td>Golden State Warriors</td><td>Cleveland Cavaliers</td><td class="num">4-1</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Eight different champions in eight seasons from 2019 to 2026, a record, and a direct result of the apron rules making it very expensive to keep a contender together.</p>
+</section>
+
+<!-- ================= RECORDS ================= -->
+<section id="records">
+  <p class="kicker">Part 8</p>
+  <h2>Absurd numbers</h2>
+  <div class="grid">
+    <div class="card"><span class="big">100</span><p>Points scored by Wilt Chamberlain on March 2, 1962, against the Knicks. He also averaged 50.4 points and 48.5 minutes a game that season, more minutes than a regulation game has.</p></div>
+    <div class="card"><span class="big">73-9</span><p>The 2015-16 Warriors, the best regular season ever. They lost the Finals after leading 3-1.</p></div>
+    <div class="card"><span class="big">9-73</span><p>The 1972-73 Philadelphia 76ers, a .110 winning percentage.</p></div>
+    <div class="card"><span class="big">11</span><p>Championships won by Bill Russell in 13 seasons, still the most by any player.</p></div>
+    <div class="card"><span class="big">402</span><p>Threes made by Stephen Curry in 2015-16. The previous record was his own 286.</p></div>
+    <div class="card"><span class="big">4,000+</span><p>Career threes by Curry, the first player to reach that number. Ray Allen, the previous leader, finished with 2,973.</p></div>
+    <div class="card"><span class="big">38,387</span><p>Kareem Abdul-Jabbar's scoring record, which stood for nearly 39 years until LeBron James passed it on February 7, 2023.</p></div>
+    <div class="card"><span class="big">33</span><p>Consecutive wins by the 1971-72 Lakers, still the longest streak in league history.</p></div>
+    <div class="card"><span class="big">81</span><p>Points scored by Kobe Bryant against Toronto in 2006, the second-highest single game ever.</p></div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources" class="sources">
+  <h2>Sources &amp; method</h2>
+  <ul>
+    <li>League averages (three-point attempts, points, pace, offensive rating), salary cap history and championship history: <a href="https://www.basketball-reference.com/">Basketball-Reference</a>.</li>
+    <li>2026-27 cap, tax and apron lines: <a href="https://pr.nba.com/2026-27-salary-cap/">NBA Communications</a>.</li>
+    <li>2026-27 salaries: <a href="https://www.espn.com/nba/salaries">ESPN NBA salaries</a> and <a href="https://www.spotrac.com/nba/">Spotrac</a>.</li>
+    <li>Franchise sale prices and media rights: league announcements as reported by ESPN, The Athletic and Sportico; valuations from <a href="https://www.forbes.com/nba-valuations/">Forbes</a>.</li>
+    <li>Points-per-shot figures are rounded, recent league-wide rates and are meant to show the shape, not a single season.</li>
+    <li>All calculators run in your browser and use the formulas shown on the page.</li>
+  </ul>
+  <p class="note">Last updated December 2026. Figures in the money section are exact where a source publishes them, and marked "about" where they are rounded.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Hoops by the Numbers · built for curiosity, not for betting.</p>
+</footer>
+
+</body>
+</html>
